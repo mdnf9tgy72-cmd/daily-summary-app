@@ -1917,7 +1917,7 @@ async function syncNow() {
     let finalDaily;
     let finalWeekly;
 
-    if (location.hostname.endsWith('github.io')) {
+    if (location.hostname.endsWith('github.io') || location.protocol === 'file:') {
       const merged = await githubSync();
       finalDaily = merged.daily;
       finalWeekly = merged.weekly;
@@ -1970,7 +1970,7 @@ function renderSyncStatus() {
   const el = document.getElementById('syncStatus');
   if (!el) return;
   const last = localStorage.getItem(SYNC_LAST_KEY);
-  if (location.hostname.endsWith('github.io')) {
+  if (location.hostname.endsWith('github.io') || location.protocol === 'file:') {
     const hasToken = !!localStorage.getItem(GH_TOKEN_STORAGE);
     if (last) el.textContent = `GitHub 云端同步 · 上次：${last}`;
     else if (hasToken) el.textContent = 'GitHub 云端同步 · 尚未同步';
