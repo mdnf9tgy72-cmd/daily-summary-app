@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>每日总结 · 移动版</title>
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
 <meta name="theme-color" content="#4f46e5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -1969,6 +1970,13 @@ function renderSyncStatus() {
   const el = document.getElementById('syncStatus');
   if (!el) return;
   const last = localStorage.getItem(SYNC_LAST_KEY);
+  if (location.hostname.endsWith('github.io')) {
+    const hasToken = !!localStorage.getItem(GH_TOKEN_STORAGE);
+    if (last) el.textContent = `GitHub 云端同步 · 上次：${last}`;
+    else if (hasToken) el.textContent = 'GitHub 云端同步 · 尚未同步';
+    else el.textContent = '首次同步会提示输入 GitHub 令牌';
+    return;
+  }
   const viaServer = location.protocol === 'http:' || location.protocol === 'https:';
   if (!viaServer) {
     el.textContent = '当前为本地文件打开，同步需连接 127.0.0.1:8137';
