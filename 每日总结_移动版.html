@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>每日总结 · 移动版</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<style>
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f3f4f6; color: #1e293b; line-height: 1.6;
+  min-height: 100vh; padding-bottom: 80px;
+}
+/* ── Colors ── */
+:root {
+  --primary: #4f46e5;
+  --primary-light: #eef2ff;
+  --primary-soft: #6366f1;
+  --accent: #f59e0b;
+  --accent-soft: #fef3c7;
+  --success: #10b981;
+  --success-soft: #d1fae5;
+  --danger: #ef4444;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1e293b;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+/* ── Header ── */
+.header {
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 50%, #818cf8 100%);
+  color: #fff; padding: 24px 20px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.header::after {
+  content: ''; position: absolute; bottom: -20px; left: 0; right: 0;
+  height: 40px; background: #f3f4f6; border-radius: 50% 50% 0 0;
+}
+.header h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: 0.5px; }
+.header .date-text { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+.header .greeting { font-size: 1rem; margin-top: 8px; opacity: 0.95; }
+/* ── Container ── */
+.container { max-width: 480px; margin: 0 auto; padding: 16px; }
+/* ── Stats Bar ── */
+.stats-bar {
+  display: flex; gap: 8px; margin: -8px 0 16px;
+  position: relative; z-index: 1;
+}
+.stat-card {
+  flex: 1; background: #fff; border-radius: var(--radius-sm);
+  padding: 12px 8px; text-align: center; box-shadow: var(--shadow-sm);
+}
+.stat-card .num { font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+.stat-card .label { font-size: 0.72rem; color: var(--gray-500); margin-top: 2px; }
+/* ── Card ── */
+.card {
+  background: #fff; border-radius: var(--radius);
+  box-shadow: var(--shadow); margin-bottom: 16px; overflow: hidden;
+}
+.card-header {
+  padding: 16px 20px 0; font-size: 1rem; font-weight: 600;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-body { padding: 16px 20px 20px; }
+.card-footer {
+  padding: 12px 20px; background: var(--gray-50);
+  border-top: 1px solid var(--gray-200); font-size: 0.85rem;
+}
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 12px 24px; border: none; border-radius: var(--radius-sm);
+  font-size: 0.9rem; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; width: 100%; text-decoration: none;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: #4338ca; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-primary:active { transform: translateY(0); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-success:hover { background: #059669; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-outline {
+  background: transparent; color: var(--gray-600);
+  border: 2px solid var(--gray-300);
+}
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+.btn-ghost { background: transparent; color: var(--gray-500); padding: 8px 16px; font-weight: 500; }
+.btn-ghost:hover { background: var(--gray-100); color: var(--gray-700); }
+.btn-sm { padding: 8px 16px; font-size: 0.82rem; width: auto; }
+/* ── Form Elements ── */
+.input-group { margin-bottom: 16px; }
+.input-group label {
+  display: block; font-size: 0.85rem; font-weight: 600;
+  color: var(--gray-700); margin-bottom: 6px;
+}
+.input-group .hint { font-size: 0.75rem; color: var(--gray-400); margin-bottom: 4px; }
+input[type="text"], input[type="date"], textarea, select {
+  width: 100%; padding: 10px 14px; border: 2px solid var(--gray-200);
+  border-radius: var(--radius-sm); font-size: 0.9rem;
+  font-family: inherit; transition: border-color 0.2s;
+  background: #fff; color: var(--gray-800);
+}
+input:focus, textarea:focus, select:focus {
+  outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light);
+}
+textarea { resize: vertical; min-height: 60px; }
+/* ── Star Rating ── */
+.star-rating {
+  display: flex; gap: 4px; flex-direction: row-reverse; justify-content: flex-end;
+}
+.star-rating input { display: none; }
+.star-rating label {
+  font-size: 2rem; cursor: pointer; color: var(--gray-300);
+  transition: color 0.15s, transform 0.15s;
+}
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label { color: var(--accent); }
+.star-rating label:hover { transform: scale(1.2); }
+/* ── Todo Items ── */
+.todo-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--gray-100);
+}
+.todo-item:last-child { border-bottom: none; }
+.todo-item .todo-check {
+  width: 20px; height: 20px; border-radius: 50%;
+  border: 2px solid var(--gray-300); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all 0.2s;
+}
+.todo-item .todo-check.done { background: var(--success); border-color: var(--success); }
+.todo-item .todo-check.done::after { content: '✓'; color: #fff; font-size: 12px; font-weight: bold; }
+.todo-item .todo-text { flex: 1; font-size: 0.9rem; }
+.todo-item .todo-text.done { text-decoration: line-through; color: var(--gray-400); }
+.todo-item .todo-priority {
+  font-size: 0.7rem; padding: 2px 6px; border-radius: 4px;
+  font-weight: 600; flex-shrink: 0;
+}
+.p0 { background: #fee2e2; color: #dc2626; }
+.p1 { background: var(--accent-soft); color: #d97706; }
+.p2 { background: var(--gray-100); color: var(--gray-500); }
+/* ── Tags / Chips ── */
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: 20px; font-size: 0.75rem;
+  font-weight: 500;
+}
+.chip-done { background: var(--success-soft); color: #047857; }
+.chip-pending { background: var(--accent-soft); color: #b45309; }
+/* ── Page Navigation ── */
+.page { display: none; }
+.page.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+/* ── Bottom Tab Navigator ── */
+.tab-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: #fff; border-top: 1px solid var(--gray-200);
+  display: flex; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+  z-index: 100; padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.tab-item {
+  flex: 1; padding: 10px 0 8px; text-align: center;
+  cursor: pointer; color: var(--gray-400);
+  transition: color 0.2s; font-size: 0.7rem;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.tab-item .tab-icon { font-size: 1.3rem; }
+.tab-item.active { color: var(--primary); }
+.tab-item:hover { color: var(--primary-soft); }
+/* ── Day Selector for History ── */
+.day-selector {
+  display: flex; overflow-x: auto; gap: 4px; padding: 8px 0;
+  -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory;
+}
+.day-selector::-webkit-scrollbar { display: none; }
+.day-pill {
+  flex-shrink: 0; scroll-snap-align: start;
+  padding: 8px 14px; border-radius: 20px; background: var(--gray-100);
+  font-size: 0.8rem; cursor: pointer; transition: all 0.2s;
+  text-align: center; min-width: 60px;
+}
+.day-pill.today { background: var(--primary); color: #fff; }
+.day-pill.has-log { background: var(--primary-light); color: var(--primary); font-weight: 600; }
+.day-pill.today.has-log { background: var(--primary); }
+.day-pill.selected { background: var(--accent); color: #fff; font-weight: 700; }
+.day-pill:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.day-jump {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--gray-200);
+}
+.day-jump input[type="date"] {
+  flex: 1; min-width: 140px; padding: 8px 10px; border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm); font-size: 0.85rem; font-family: inherit; background: #fff;
+}
+/* ── History Detail ── */
+.history-empty {
+  text-align: center; padding: 40px 20px; color: var(--gray-400);
+}
+.history-empty .icon { font-size: 3rem; margin-bottom: 12px; }
+/* ── Weekly summary ── */
+.week-text {
+  white-space: pre-wrap; word-break: break-word;
+  background: var(--gray-50); border: 1px solid var(--gray-200);
+  border-radius: var(--radius-sm); padding: 10px 12px;
+  font-size: 0.88rem; color: var(--gray-700);
+}
+/* ── Toast / Notification ── */
+.toast {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--gray-800); color: #fff; padding: 12px 24px;
+  border-radius: var(--radius-sm); font-size: 0.85rem;
+  box-shadow: var(--shadow-lg); z-index: 200;
+  opacity: 0; transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none; max-width: 90%;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+/* ── Modal ── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+  z-index: 150; display: none; align-items: center; justify-content: center;
+  padding: 20px; animation: fadeIn 0.2s ease;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: #fff; border-radius: var(--radius);
+  max-width: 420px; width: 100%; max-height: 80vh; overflow-y: auto;
+  box-shadow: var(--shadow-lg); padding: 24px;
+}
+.modal h2 { font-size: 1.1rem; margin-bottom: 16px; }
+/* ── Misc ── */
+.mt-8 { margin-top: 8px; }
+.mt-16 { margin-top: 16px; }
+.mb-16 { margin-bottom: 16px; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.text-center { text-align: center; }
+.text-sm { font-size: 0.82rem; }
+.text-gray { color: var(--gray-500); }
+.text-success { color: var(--success); }
+.gap-8 { gap: 8px; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+
+/* ── Timeline ── */
+.timeline { position: relative; padding-left: 20px; }
+.timeline::before {
+  content: ''; position: absolute; left: 6px; top: 4px; bottom: 4px;
+  width: 2px; background: var(--gray-200);
+}
+.timeline-item { position: relative; padding: 0 0 16px 16px; }
+.timeline-item::before {
+  content: ''; position: absolute; left: -14px; top: 6px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--primary); border: 2px solid #fff;
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.timeline-item .time { font-size: 0.75rem; color: var(--gray-400); }
+.timeline-item .content { font-size: 0.88rem; margin-top: 2px; }
+
+/* ── Responsive ── */
+@media (min-width: 600px) {
+  .container { padding: 24px; }
+  .header { padding: 32px 24px; }
+  .header h1 { font-size: 1.8rem; }
+}
+
+/* ── Animations ── */
+.bounce-in { animation: bounceIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+@keyframes bounceIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ── Empty state ── */
+.empty-state { text-align: center; padding: 40px 20px; }
+.empty-state .emoji { font-size: 3rem; margin-bottom: 12px; }
+.empty-state p { color: var(--gray-400); font-size: 0.9rem; }
+
+/* ── Streak flame badge ── */
+.streak-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  color: #fff; padding: 4px 12px; border-radius: 20px;
+  font-size: 0.8rem; font-weight: 700;
+}
+
+/* ══════════════════════════════════════════
+   Mobile edition overrides
+   - 安全区（刘海 / 底部指示条）
+   - 输入框 >= 16px，避免 iOS 聚焦自动放大
+   - 触控目标 >= 44px
+   - 弹窗改为底部抽屉，小屏更好操作
+   ══════════════════════════════════════════ */
+html, body { width: 100%; overflow-x: hidden; }
+body {
+  min-height: 100dvh;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  overscroll-behavior-y: contain;
+}
+.header {
+  padding-top: calc(24px + env(safe-area-inset-top, 0px));
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.container {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.toast { top: calc(20px + env(safe-area-inset-top, 0px)); }
+.tab-bar {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  min-height: 58px;
+}
+.tab-item { min-height: 54px; justify-content: center; }
+.btn { min-height: 46px; }
+.btn-sm { min-height: 40px; }
+.todo-item { padding: 10px 0; min-height: 44px; }
+.todo-item .todo-check { width: 24px; height: 24px; }
+.day-pill {
+  min-height: 40px;
+  display: flex; align-items: center; justify-content: center;
+}
+input[type="text"], input[type="date"], textarea, select {
+  font-size: 16px;
+  min-height: 46px;
+  padding: 12px 14px;
+}
+textarea { min-height: 80px; }
+.day-jump input[type="date"] { font-size: 16px; min-height: 44px; }
+.modal-overlay { align-items: flex-end; justify-content: center; padding: 0; }
+.modal {
+  max-width: 100%; width: 100%;
+  max-height: 90dvh;
+  border-radius: 18px 18px 0 0;
+  padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.modal h2 {
+  position: sticky; top: 0; z-index: 1;
+  background: #fff; padding-bottom: 10px;
+}
+@media (hover: none) {
+  .btn-primary:hover, .btn-success:hover, .day-pill:hover, .star-rating label:hover {
+    transform: none; box-shadow: none;
+  }
+}
+button, .tab-item, .day-pill, .todo-check { -webkit-tap-highlight-color: transparent; }
+@media (min-width: 720px) {
+  .modal-overlay { align-items: center; padding: 20px; }
+  .modal { max-width: 480px; border-radius: var(--radius); }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ─── Header ─── -->
+<div class="header">
+  <h1>📝 每日总结</h1>
+  <div class="date-text" id="headerDate"></div>
+  <div class="greeting" id="headerGreeting"></div>
+</div>
+
+<!-- ─── Stats Bar ─── -->
+<div class="container" style="padding-top: 0;">
+  <div class="stats-bar">
+    <div class="stat-card"><div class="num" id="statStreak">0</div><div class="label">连续天数</div></div>
+    <div class="stat-card"><div class="num" id="statMonth">0</div><div class="label">本月记录</div></div>
+    <div class="stat-card"><div class="num" id="statAvgMood">-</div><div class="label">今日心情</div></div>
+  </div>
+
+<!-- ─── Tab Content ─── -->
+
+  <!-- ═══ 首页 ═══ -->
+  <div class="page active" id="pageHome">
+    <!-- Today's status card -->
+    <div class="card" id="todayStatusCard">
+      <div class="card-body" id="todayStatusBody">
+        <!-- Dynamic content rendered here -->
+      </div>
+    </div>
+
+    <!-- Quick actions -->
+    <div class="card">
+      <div class="card-header">⚡ 快速操作</div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-primary" onclick="showMorningCheckin()">🌅 晨间打卡</button>
+        <button class="btn btn-success" onclick="showEveningReview()">🌙 晚间总结</button>
+        <button class="btn btn-outline" onclick="showQuickAdd()">➕ 记一件事</button>
+        <button class="btn btn-ghost" onclick="goBackfill()">🕘 补记过去</button>
+        <button class="btn btn-ghost" onclick="exportData()">💾 导出数据备份</button>
+        <button class="btn btn-ghost" onclick="importData()">📥 导入数据</button>
+        <button class="btn btn-outline" id="syncBtn" onclick="syncNow()">☁️ 手动同步</button>
+        <div class="text-sm text-gray" id="syncStatus" style="text-align:center;"></div>
+      </div>
+    </div>
+
+    <!-- Pending tasks -->
+    <div class="card">
+      <div class="card-header">📋 待办事项</div>
+      <div class="card-body" id="pendingTasks">
+        <div class="empty-state"><div class="emoji">🎉</div><p>没有待办事项，轻松一下</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 我的记录 ═══ -->
+  <div class="page" id="pageHistory">
+    <div class="card">
+      <div class="card-body">
+        <div class="day-selector" id="daySelector"></div>
+        <div id="historyJump"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body" id="historyDetail">
+        <div class="history-empty">
+          <div class="icon">📖</div>
+          <p>选择上方日期查看记录</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 统计 ═══ -->
+  <div class="page" id="pageStats">
+    <div class="card">
+      <div class="card-header">📊 本月概览</div>
+      <div class="card-body" id="monthStats">
+        <div class="empty-state"><div class="emoji">📈</div><p>数据不足，多记录几天看看吧</p></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">🏆 本周回顾</div>
+      <div class="card-body" id="weekReview">
+        <div class="empty-state"><div class="emoji">📅</div><p>这周还没什么数据</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ 周总结（康养门店创业） ═══ -->
+  <div class="page" id="pageWeekly">
+    <div class="card">
+      <div class="card-body">
+        <div class="day-selector" id="weekSelector"></div>
+        <div id="weekJump"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">🌱 康养门店创业 · 周总结</div>
+      <div class="card-body" id="weekDetail">
+        <div class="history-empty">
+          <div class="icon">🗓️</div>
+          <p>选择上方周次查看或补录</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">📤 导出</div>
+      <div class="card-body" style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-outline" onclick="exportWeek()">导出本周（JSON）</button>
+        <button class="btn btn-outline" onclick="exportAllWeeks('json')">导出全部（JSON）</button>
+        <button class="btn btn-outline" onclick="exportAllWeeks('md')">导出全部（Markdown）</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── Bottom Tab Navigation ─── -->
+<div class="tab-bar">
+  <div class="tab-item active" onclick="switchTab('home', this)">
+    <span class="tab-icon">🏠</span><span>首页</span>
+  </div>
+  <div class="tab-item" onclick="switchTab('history', this)">
+    <span class="tab-icon">📖</span><span>记录</span>
+  </div>
+  <div class="tab-item" onclick="switchTab('stats', this)">
+    <span class="tab-icon">📊</span><span>统计</span>
+  </div>
+  <div class="tab-item" onclick="switchTab('weekly', this)">
+    <span class="tab-icon">🌱</span><span>周总结</span>
+  </div>
+</div>
+
+<!-- ─── Toast ─── -->
+<div class="toast" id="toast"></div>
+
+<!-- ─── Modal Container ─── -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent">
+    <!-- Dynamic content -->
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// Data Layer
+// ══════════════════════════════════════════
+
+const STORAGE_KEY = 'daily_summary_data';
+const BACKUP_KEY = 'daily_summary_data__backup';
+let dataCorrupted = false;
+
+function getData() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return parsed;
+    dataCorrupted = true;
+    return {};
+  } catch (e) {
+    dataCorrupted = true;
+    console.error('每日总结：原始数据解析失败，已阻止后续覆盖', e);
+    return {};
+  }
+}
+
+function saveData(data) {
+  // 数据异常时拒绝写入，避免把损坏内容覆盖成空
+  if (dataCorrupted) {
+    alert('检测到原有数据无法解析，为避免覆盖已阻止保存。\n请先导出备份，或联系我处理。');
+    return;
+  }
+  // 覆盖前留一份上一版本快照，误操作可回退
+  try {
+    const prev = localStorage.getItem(STORAGE_KEY);
+    if (prev) localStorage.setItem(BACKUP_KEY, prev);
+  } catch (e) { /* 配额不足时忽略快照 */ }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+// 手动导出：把全部记录存成 JSON 文件
+function exportData() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) { showToast('还没有可导出的记录'); return; }
+  const d = new Date();
+  const stamp = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const blob = new Blob([raw], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `每日总结_数据备份_${stamp}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('已导出数据备份 ✅');
+}
+
+// 导入数据：与本地记录合并，不直接清空
+function importData() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.onchange = () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      let incoming;
+      try {
+        incoming = JSON.parse(reader.result);
+        if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
+          throw new Error('文件内容不是有效的记录对象');
+        }
+      } catch (e) {
+        alert('导入失败：' + e.message);
+        return;
+      }
+
+      const data = getData();
+      const incomingKeys = Object.keys(incoming);
+      const newKeys = incomingKeys.filter(k => !data[k]);
+      const conflicts = incomingKeys.filter(k => data[k]);
+
+      let overwrite = false;
+      if (conflicts.length) {
+        overwrite = confirm(
+          `导入文件共 ${incomingKeys.length} 天，其中 ${conflicts.length} 天已有记录。\n\n` +
+          `确定：用导入文件覆盖这 ${conflicts.length} 天\n` +
+          `取消：只导入 ${newKeys.length} 个新日期，保留本地记录`
+        );
+      }
+
+      let added = 0, replaced = 0;
+      incomingKeys.forEach(k => {
+        if (!data[k]) { data[k] = incoming[k]; added++; }
+        else if (overwrite) { data[k] = incoming[k]; replaced++; }
+      });
+
+      saveData(data);
+      refreshAfterSave();
+      showToast(`导入完成：新增 ${added} 天${replaced ? `，覆盖 ${replaced} 天` : ''}`);
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+// ══════════════════════════════════════════
+// Weekly Summary Data Layer（康养门店创业周总结）
+// ══════════════════════════════════════════
+
+const WEEKLY_KEY = 'weekly_summary_data';
+const WEEKLY_BACKUP_KEY = 'weekly_summary_data__backup';
+let selectedWeek = null;
+
+function getWeeklyData() {
+  const raw = localStorage.getItem(WEEKLY_KEY);
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+  } catch (e) {
+    console.error('周总结数据解析失败', e);
+    return {};
+  }
+}
+
+function saveWeeklyData(data) {
+  try {
+    const prev = localStorage.getItem(WEEKLY_KEY);
+    if (prev) localStorage.setItem(WEEKLY_BACKUP_KEY, prev);
+  } catch (e) { /* 配额不足时忽略快照 */ }
+  localStorage.setItem(WEEKLY_KEY, JSON.stringify(data));
+}
+
+function fmtDate(d) {
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+// 传入任意日期，返回所在周的周一（作为周总结的唯一键）
+function getWeekStart(dateStr) {
+  const d = parseDate(dateStr || today());
+  const day = d.getDay() || 7; // 周一=1 ... 周日=7
+  d.setDate(d.getDate() - (day - 1));
+  return fmtDate(d);
+}
+
+function addDays(dateStr, n) {
+  const d = parseDate(dateStr);
+  d.setDate(d.getDate() + n);
+  return fmtDate(d);
+}
+
+function isoWeekNo(weekStart) {
+  const d = parseDate(weekStart);
+  const target = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const dayNum = target.getUTCDay() || 7;
+  target.setUTCDate(target.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(target.getUTCFullYear(), 0, 1));
+  return Math.ceil((((target - yearStart) / 86400000) + 1) / 7);
+}
+
+function weekLabel(weekStart) {
+  return `${parseDate(weekStart).getFullYear()} 年第 ${isoWeekNo(weekStart)} 周`;
+}
+
+function weekRangeText(weekStart) {
+  const end = addDays(weekStart, 6);
+  return `${weekStart.slice(5).replace('-', '.')} - ${end.slice(5).replace('-', '.')}`;
+}
+
+function downloadBlob(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function today() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+function todayCN() {
+  const d = new Date();
+  const weekdays = ['日','一','二','三','四','五','六'];
+  return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 星期${weekdays[d.getDay()]}`;
+}
+
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h < 6) return '夜深了，还不睡吗 🌙';
+  if (h < 9) return '早上好，今天也要元气满满 ☀️';
+  if (h < 12) return '上午好，保持专注 💪';
+  if (h < 14) return '中午好，记得吃饭 🍚';
+  if (h < 18) return '下午好，加油冲刺 🚀';
+  if (h < 21) return '傍晚好，准备收尾了吧 🌆';
+  return '晚上好，来回顾一下今天吧 🌙';
+}
+
+function getTodayLog() {
+  const data = getData();
+  return data[today()] || null;
+}
+
+function setTodayLog(log) {
+  log._updatedAt = Date.now();
+  const data = getData();
+  data[today()] = log;
+  saveData(data);
+}
+
+// ── 补记支持：当前编辑日期（默认今天，可切换为过去任意一天）──
+let editDate = today();
+let historySelectedDate = null;
+
+function getLog(dateStr) {
+  return getData()[dateStr] || null;
+}
+
+function setLog(dateStr, log) {
+  log._updatedAt = Date.now();
+  const data = getData();
+  data[dateStr] = log;
+  saveData(data);
+}
+
+function getEditLog() { return getLog(editDate); }
+function setEditLog(log) { setLog(editDate, log); }
+
+function startEditing(dateStr) {
+  editDate = dateStr || today();
+  if (editDate > today()) editDate = today();
+}
+
+function fmtDateLabel(dateStr) {
+  const wd = ['日','一','二','三','四','五','六'][parseDate(dateStr).getDay()];
+  if (dateStr === today()) return '今天';
+  if (isYesterday(dateStr)) return '昨天';
+  return `${dateStr.slice(5).replace('-', '月')}日 周${wd}`;
+}
+
+function isActivePage(id) {
+  const el = document.getElementById(id);
+  return !!el && el.classList.contains('active');
+}
+
+function refreshAfterSave() {
+  renderHome();
+  if (isActivePage('pageHistory')) renderHistory();
+  if (isActivePage('pageStats')) renderStats();
+}
+
+// 弹窗顶部的日期选择器（用于补记 / 切换编辑日期）
+function datePickerHtml(kind) {
+  return `
+    <div class="input-group">
+      <label>记录日期</label>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <input type="date" id="editDatePicker" value="${editDate}" max="${today()}"
+               onchange="changeEditDate(this.value, '${kind}')" style="flex:1;">
+        <span class="text-sm text-gray" style="white-space:nowrap;">${fmtDateLabel(editDate)}</span>
+      </div>
+    </div>
+  `;
+}
+
+function changeEditDate(val, kind) {
+  if (!val) return;
+  if (val > today()) {
+    showToast('不能填写未来的日期');
+    const p = document.getElementById('editDatePicker');
+    if (p) p.value = editDate;
+    return;
+  }
+  const dirty = Array.from(
+    document.querySelectorAll('#modalContent input[type="text"], #modalContent textarea')
+  ).some(el => el.value.trim());
+  if (dirty && !confirm('切换日期会丢弃当前未保存的内容，确定继续吗？')) {
+    const p = document.getElementById('editDatePicker');
+    if (p) p.value = editDate;
+    return;
+  }
+  editDate = val;
+  if (kind === 'morning') showMorningCheckin(val);
+  else if (kind === 'evening') showEveningReview(val);
+  else if (kind === 'quick') showQuickAdd(val);
+}
+
+function getAllDates() {
+  return Object.keys(getData()).sort().reverse();
+}
+
+// ══════════════════════════════════════════
+// Toast
+// ══════════════════════════════════════════
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// ══════════════════════════════════════════
+// Tab Switching
+// ══════════════════════════════════════════
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  document.getElementById('page' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+  if (el) el.classList.add('active');
+  if (tab === 'history') renderHistory();
+  if (tab === 'stats') renderStats();
+  if (tab === 'weekly') renderWeekly();
+}
+
+// ══════════════════════════════════════════
+// Date helpers
+// ══════════════════════════════════════════
+
+function parseDate(d) { return new Date(d + 'T00:00:00'); }
+
+function daysBetween(a, b) {
+  return Math.round((parseDate(a) - parseDate(b)) / (1000 * 60 * 60 * 24));
+}
+
+function isYesterday(d) { return daysBetween(today(), d) === 1; }
+function isThisWeek(d) {
+  const now = new Date(); const then = parseDate(d);
+  const nowWeekStart = new Date(now); nowWeekStart.setDate(now.getDate() - now.getDay());
+  const thenWeekStart = new Date(then); thenWeekStart.setDate(then.getDate() - then.getDay());
+  return nowWeekStart.toDateString() === thenWeekStart.toDateString();
+}
+function isThisMonth(d) {
+  const t = today(); return d.slice(0,7) === t.slice(0,7);
+}
+
+// ══════════════════════════════════════════
+// Render Home Page
+// ══════════════════════════════════════════
+
+function renderHome() {
+  document.getElementById('headerDate').textContent = todayCN();
+  document.getElementById('headerGreeting').textContent = getGreeting();
+
+  const log = getTodayLog();
+  const body = document.getElementById('todayStatusBody');
+
+  if (!log) {
+    body.innerHTML = `
+      <div style="text-align:center;padding:8px 0;">
+        <div style="font-size:2rem;margin-bottom:4px;">🌅</div>
+        <div style="font-weight:600;font-size:1rem;">今天还没有记录</div>
+        <div class="text-sm text-gray" style="margin-top:4px;">开始晨间打卡，记录今天的目标吧</div>
+      </div>
+    `;
+  } else {
+    let tasksHtml = '';
+    if (log.morning && log.morning.tasks) {
+      tasksHtml = log.morning.tasks.map((t, i) => {
+        const done = (log.doneList || []).includes(t.text);
+        return `<div class="todo-item">
+          <div class="todo-check ${done ? 'done' : ''}" onclick="toggleDone(${i})"></div>
+          <div class="todo-text ${done ? 'done' : ''}">${escHtml(t.text)}</div>
+          <span class="todo-priority ${t.prio}">${t.prio.toUpperCase()}</span>
+        </div>`;
+      }).join('');
+    }
+    const hasReview = log.evening && log.evening.done;
+    body.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <span style="font-weight:600;font-size:1rem;">今天的进度</span>
+        <span class="chip ${hasReview ? 'chip-done' : 'chip-pending'}">${hasReview ? '✅ 已总结' : '⏳ 待总结'}</span>
+      </div>
+      ${tasksHtml || '<div class="text-sm text-gray">还没有设定目标</div>'}
+      ${!hasReview ? `<button class="btn btn-success btn-sm mt-8" onclick="showEveningReview()">🌙 去晚间总结</button>` : ''}
+    `;
+  }
+
+  // Stats bar
+  renderStatsBar();
+
+  // Pending tasks from yesterday
+  renderPendingTasks();
+}
+
+function renderStatsBar() {
+  const data = getData();
+  const dates = Object.keys(data).sort();
+  // Streak
+  let streak = 0;
+  let d = today();
+  while (data[d]) { streak++; d = getPrevDate(d); }
+  document.getElementById('statStreak').textContent = streak;
+
+  // Month count
+  const monthKey = today().slice(0,7);
+  const monthCount = dates.filter(d => d.startsWith(monthKey)).length;
+  document.getElementById('statMonth').textContent = monthCount;
+
+  // Today mood
+  const log = getTodayLog();
+  const mood = log?.evening?.mood;
+  document.getElementById('statAvgMood').textContent = mood ? '⭐'.repeat(mood) : '-';
+}
+
+function getPrevDate(d) {
+  const dt = parseDate(d);
+  dt.setDate(dt.getDate() - 1);
+  return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+}
+
+function renderPendingTasks() {
+  const container = document.getElementById('pendingTasks');
+  const data = getData();
+  const yesterday = getPrevDate(today());
+  const yLog = data[yesterday];
+  const todayLog = getTodayLog();
+
+  let tasks = [];
+  if (yLog?.morning?.tasks) {
+    yLog.morning.tasks.forEach(t => {
+      if (!(yLog.doneList || []).includes(t.text)) {
+        tasks.push({ text: t.text, prio: t.prio, from: yesterday.slice(5) });
+      }
+    });
+  }
+
+  // Also show today's unfinished morning tasks
+  if (todayLog?.morning?.tasks) {
+    todayLog.morning.tasks.forEach(t => {
+      if (!(todayLog.doneList || []).includes(t.text)) {
+        if (!tasks.find(x => x.text === t.text)) {
+          tasks.push({ text: t.text, prio: t.prio, from: '今天' });
+        }
+      }
+    });
+  }
+
+  if (tasks.length === 0) {
+    container.innerHTML = '<div class="empty-state"><div class="emoji">🎉</div><p>没有待办事项，轻松一下</p></div>';
+    return;
+  }
+
+  container.innerHTML = tasks.map(t => `
+    <div class="todo-item">
+      <div class="todo-check"></div>
+      <div class="todo-text">${escHtml(t.text)}</div>
+      <span class="todo-priority ${t.prio}">${t.prio.toUpperCase()}</span>
+      <span class="text-sm text-gray">(${t.from})</span>
+    </div>
+  `).join('');
+}
+
+function escHtml(s) {
+  const div = document.createElement('div');
+  div.textContent = s;
+  return div.innerHTML;
+}
+
+// 用于 value="..." 等属性位置，额外转义引号
+function escAttr(s) {
+  return escHtml(s).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+// ══════════════════════════════════════════
+// Morning Check-in Modal
+// ══════════════════════════════════════════
+
+function showMorningCheckin(dateStr) {
+  startEditing(dateStr);
+  const log = getEditLog();
+  const tasks = log?.morning?.tasks || [{ text: '', prio: 'p0' }, { text: '', prio: 'p1' }];
+  const mood = log?.morning?.mood || 3;
+
+  const overlay = document.getElementById('modalOverlay');
+  const content = document.getElementById('modalContent');
+
+  content.innerHTML = `
+    <h2>🌅 晨间打卡</h2>
+    ${datePickerHtml('morning')}
+    <p class="text-sm text-gray" style="margin-bottom:16px;">${editDate === today() ? '今天' : fmtDateLabel(editDate)}最重要的几件事是什么？</p>
+    <div id="morningTasks">
+      ${tasks.map((t, i) => `
+        <div class="input-group">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select class="prio-select" style="width:auto;padding:8px;flex-shrink:0;" data-index="${i}">
+              <option value="p0" ${t.prio==='p0'?'selected':''}>P0 🔴</option>
+              <option value="p1" ${t.prio==='p1'?'selected':''}>P1 🟡</option>
+              <option value="p2" ${t.prio==='p2'?'selected':''}>P2 ⚪</option>
+            </select>
+            <input type="text" class="task-input" value="${escHtml(t.text)}" placeholder="写下一个目标..." style="flex:1;" data-index="${i}">
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="addTaskInput()" style="margin-bottom:12px;">➕ 添加一个目标</button>
+    <div class="input-group">
+      <label>今天状态怎么样？</label>
+      <div class="star-rating" id="morningMood">
+        ${[5,4,3,2,1].map(i => `
+          <input type="radio" name="mood" value="${i}" id="mm${i}" ${i===mood?'checked':''}>
+          <label for="mm${i}">⭐</label>
+        `).join('')}
+      </div>
+    </div>
+    <button class="btn btn-primary mt-8" onclick="saveMorning()">✅ 打卡完成</button>
+    <button class="btn btn-ghost mt-8" onclick="closeModal()">取消</button>
+  `;
+
+  overlay.classList.add('show');
+}
+
+function addTaskInput() {
+  const container = document.getElementById('morningTasks');
+  const idx = container.children.length;
+  const div = document.createElement('div');
+  div.className = 'input-group';
+  div.innerHTML = `
+    <div style="display:flex;gap:8px;align-items:center;">
+      <select class="prio-select" style="width:auto;padding:8px;flex-shrink:0;" data-index="${idx}">
+        <option value="p0">P0 🔴</option>
+        <option value="p1" selected>P1 🟡</option>
+        <option value="p2">P2 ⚪</option>
+      </select>
+      <input type="text" class="task-input" placeholder="写下一个目标..." style="flex:1;" data-index="${idx}">
+    </div>
+  `;
+  container.appendChild(div);
+}
+
+function saveMorning() {
+  const inputs = document.querySelectorAll('.task-input');
+  const prios = document.querySelectorAll('.prio-select');
+  const moodEl = document.querySelector('input[name="mood"]:checked');
+
+  const tasks = [];
+  inputs.forEach((inp, i) => {
+    if (inp.value.trim()) {
+      tasks.push({ text: inp.value.trim(), prio: prios[i]?.value || 'p1' });
+    }
+  });
+
+  if (tasks.length === 0) {
+    showToast('至少写一个目标吧 ✍️');
+    return;
+  }
+
+  const log = getEditLog() || {};
+  log.morning = { tasks, mood: parseInt(moodEl?.value || '3') };
+  if (!log.doneList) log.doneList = [];
+  setEditLog(log);
+
+  closeModal();
+  refreshAfterSave();
+  showToast(`🌅 ${fmtDateLabel(editDate)}打卡成功！`);
+}
+
+// ══════════════════════════════════════════
+// Evening Review Modal
+// ══════════════════════════════════════════
+
+function showEveningReview(dateStr) {
+  startEditing(dateStr);
+  const log = getEditLog() || {};
+  const morning = log.morning || {};
+  const prev = log.evening || {};
+  const tasks = morning.tasks || [];
+
+  const overlay = document.getElementById('modalOverlay');
+  const content = document.getElementById('modalContent');
+
+  content.innerHTML = `
+    <h2>🌙 晚间总结</h2>
+    ${datePickerHtml('evening')}
+    <p class="text-sm text-gray" style="margin-bottom:16px;">回顾一下${editDate === today() ? '今天' : fmtDateLabel(editDate)}吧</p>
+
+    ${tasks.length > 0 ? `
+    <div class="input-group">
+      <label>${editDate === today() ? '今天' : '当天'}的目标完成了吗？</label>
+      ${tasks.map((t, i) => {
+        const done = (log.doneList || []).includes(t.text);
+        return `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;">
+          <input type="checkbox" data-task="${i}" ${done?'checked':''} onchange="toggleDoneFromReview(${i}, this)" style="width:18px;height:18px;">
+          <span style="${done?'text-decoration:line-through;color:var(--gray-400)':''}">${escHtml(t.text)}</span>
+          <span class="todo-priority ${t.prio}" style="margin-left:auto;">${t.prio.toUpperCase()}</span>
+        </div>`;
+      }).join('')}
+    </div>
+    ` : ''}
+
+    <div class="input-group">
+      <label>${editDate === today() ? '今天' : '当天'}还做了哪些额外的事？</label>
+      <textarea id="reviewExtra" placeholder="随手记一下其他的完成事项..." style="min-height:50px;">${prev.extra || ''}</textarea>
+    </div>
+
+    <div class="input-group">
+      <label>${editDate === today() ? '今天' : '当天'}学到了什么 / 有什么感悟？</label>
+      <textarea id="reviewLearn" placeholder="一点收获也值得记下来..." style="min-height:50px;">${prev.learn || ''}</textarea>
+    </div>
+
+    <div class="input-group">
+      <label>明天的计划</label>
+      <textarea id="reviewTomorrow" placeholder="明天最重要的1-2件事..." style="min-height:50px;">${prev.tomorrow || ''}</textarea>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <div class="input-group" style="flex:1;min-width:80px;">
+        <label>效率</label>
+        <div class="star-rating" id="reviewEfficiency">
+          ${[5,4,3,2,1].map(i => `
+            <input type="radio" name="eff" value="${i}" id="eff${i}" ${i===(prev.efficiency||3)?'checked':''}>
+            <label for="eff${i}">⭐</label>
+          `).join('')}
+        </div>
+      </div>
+      <div class="input-group" style="flex:1;min-width:80px;">
+        <label>心情</label>
+        <div class="star-rating" id="reviewMood">
+          ${[5,4,3,2,1].map(i => `
+            <input type="radio" name="rmood" value="${i}" id="rmood${i}" ${i===(prev.mood||3)?'checked':''}>
+            <label for="rmood${i}">⭐</label>
+          `).join('')}
+        </div>
+      </div>
+      <div class="input-group" style="flex:1;min-width:80px;">
+        <label>健康</label>
+        <div class="star-rating" id="reviewHealth">
+          ${[5,4,3,2,1].map(i => `
+            <input type="radio" name="health" value="${i}" id="health${i}" ${i===(prev.health||3)?'checked':''}>
+            <label for="health${i}">⭐</label>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>随便说点什么</label>
+      <textarea id="reviewNote" placeholder="想说的、吐槽的、感慨的..." style="min-height:50px;">${prev.note || ''}</textarea>
+    </div>
+
+    <button class="btn btn-success mt-8" onclick="saveEvening()">✅ 完成总结</button>
+    <button class="btn btn-ghost mt-8" onclick="closeModal()">取消</button>
+  `;
+
+  overlay.classList.add('show');
+}
+
+function toggleDoneFromReview(idx, el) {
+  const log = getEditLog() || {};
+  if (!log.doneList) log.doneList = [];
+  const taskText = (log.morning?.tasks || [])[idx]?.text;
+  if (!taskText) return;
+  if (el.checked) {
+    if (!log.doneList.includes(taskText)) log.doneList.push(taskText);
+  } else {
+    log.doneList = log.doneList.filter(t => t !== taskText);
+  }
+  setEditLog(log);
+}
+
+function saveEvening() {
+  const log = getEditLog() || {};
+  const eff = document.querySelector('input[name="eff"]:checked')?.value || 3;
+  const mood = document.querySelector('input[name="rmood"]:checked')?.value || 3;
+  const health = document.querySelector('input[name="health"]:checked')?.value || 3;
+  const extra = document.getElementById('reviewExtra').value.trim();
+  const learn = document.getElementById('reviewLearn').value.trim();
+  const tomorrow = document.getElementById('reviewTomorrow').value.trim();
+  const note = document.getElementById('reviewNote').value.trim();
+
+  log.evening = {
+    done: true,
+    efficiency: parseInt(eff),
+    mood: parseInt(mood),
+    health: parseInt(health),
+    extra,
+    learn,
+    tomorrow,
+    note
+  };
+  if (!log.doneList) log.doneList = [];
+  setEditLog(log);
+
+  closeModal();
+  refreshAfterSave();
+  showToast(`🌙 ${fmtDateLabel(editDate)}总结完成！效率 ${'⭐'.repeat(eff)} 心情 ${'⭐'.repeat(mood)}`);
+}
+
+// ══════════════════════════════════════════
+// Quick Add Modal
+// ══════════════════════════════════════════
+
+function showQuickAdd(dateStr) {
+  startEditing(dateStr);
+  const overlay = document.getElementById('modalOverlay');
+  const content = document.getElementById('modalContent');
+
+  content.innerHTML = `
+    <h2>➕ 记一件事</h2>
+    ${datePickerHtml('quick')}
+    <div class="input-group">
+      <label>刚才做了什么？</label>
+      <textarea id="quickAddText" placeholder="完成了 xxx / 学到了 xxx / 想到了 xxx..." style="min-height:80px;"></textarea>
+    </div>
+    <div class="input-group">
+      <label>标签（选填）</label>
+      <select id="quickAddTag" style="width:auto;">
+        <option value="done">✅ 完成事项</option>
+        <option value="learn">📚 学习收获</option>
+        <option value="insight">💡 想法灵感</option>
+      </select>
+    </div>
+    <button class="btn btn-primary mt-8" onclick="saveQuickAdd()">✅ 记下来</button>
+    <button class="btn btn-ghost mt-8" onclick="closeModal()">取消</button>
+  `;
+
+  overlay.classList.add('show');
+}
+
+function saveQuickAdd() {
+  const text = document.getElementById('quickAddText').value.trim();
+  if (!text) { showToast('写点什么再保存吧 ✍️'); return; }
+
+  const log = getEditLog() || {};
+  if (!log.doneList) log.doneList = [];
+  if (!log.quickNotes) log.quickNotes = [];
+  const time = editDate === today()
+    ? new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit'})
+    : '';
+  log.quickNotes.push({ text, time });
+  log.doneList.push(text);
+  setEditLog(log);
+
+  closeModal();
+  refreshAfterSave();
+  showToast('已记下一笔 ✅');
+}
+
+// ══════════════════════════════════════════
+// Toggle Done on Home
+// ══════════════════════════════════════════
+
+function toggleDone(idx) {
+  const log = getTodayLog();
+  if (!log?.morning?.tasks) return;
+  const task = log.morning.tasks[idx];
+  if (!task) return;
+  if (!log.doneList) log.doneList = [];
+  const i = log.doneList.indexOf(task.text);
+  if (i >= 0) log.doneList.splice(i, 1);
+  else log.doneList.push(task.text);
+  setTodayLog(log);
+  renderHome();
+}
+
+// ══════════════════════════════════════════
+// History
+// ══════════════════════════════════════════
+
+function renderHistory() {
+  const allDates = getAllDates();
+  const selector = document.getElementById('daySelector');
+  const jump = document.getElementById('historyJump');
+
+  // 最近 14 天的日期胶囊
+  const days = [];
+  const d = new Date();
+  for (let i = 0; i < 14; i++) {
+    const ds = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    days.push({ date: ds, hasLog: allDates.includes(ds), isToday: i === 0 });
+    d.setDate(d.getDate() - 1);
+  }
+
+  if (!historySelectedDate || historySelectedDate > today()) {
+    historySelectedDate = allDates.find(ds => days.some(day => day.date === ds)) || days[0].date;
+  }
+
+  selector.innerHTML = days.map(day => `
+    <div class="day-pill ${day.isToday ? 'today' : ''} ${day.hasLog ? 'has-log' : ''}" data-date="${day.date}" onclick="showDayDetail('${day.date}')">
+      ${day.date.slice(5)}
+    </div>
+  `).join('');
+
+  // 支持跳转到任意过去日期并直接补记
+  jump.innerHTML = `
+    <div class="day-jump">
+      <input type="date" id="historyDatePicker" value="${historySelectedDate}" max="${today()}"
+             onchange="showDayDetail(this.value)">
+      <button class="btn btn-primary btn-sm" onclick="backfillPick('morning')">🌅 补记目标</button>
+      <button class="btn btn-success btn-sm" onclick="backfillPick('evening')">🌙 补记总结</button>
+      <button class="btn btn-outline btn-sm" onclick="backfillPick('quick')">➕ 记一件事</button>
+    </div>
+  `;
+
+  showDayDetail(historySelectedDate);
+}
+
+function backfillPick(kind) {
+  const d = historySelectedDate || today();
+  if (kind === 'morning') showMorningCheckin(d);
+  else if (kind === 'evening') showEveningReview(d);
+  else showQuickAdd(d);
+}
+
+// 首页“补记过去”：跳到记录页并定位到昨天
+function goBackfill() {
+  historySelectedDate = getPrevDate(today());
+  const historyTab = document.querySelectorAll('.tab-item')[1];
+  switchTab('history', historyTab);
+  const picker = document.getElementById('historyDatePicker');
+  if (picker) picker.focus();
+}
+
+function toggleDoneOn(dateStr, idx) {
+  const log = getLog(dateStr);
+  if (!log?.morning?.tasks) return;
+  const task = log.morning.tasks[idx];
+  if (!task) return;
+  if (!log.doneList) log.doneList = [];
+  const i = log.doneList.indexOf(task.text);
+  if (i >= 0) log.doneList.splice(i, 1);
+  else log.doneList.push(task.text);
+  setLog(dateStr, log);
+  showDayDetail(dateStr);
+  renderStatsBar();
+}
+
+function showDayDetail(dateStr) {
+  const container = document.getElementById('historyDetail');
+
+  if (!dateStr) return;
+  if (dateStr > today()) {
+    showToast('不能查看未来的日期');
+    return;
+  }
+
+  historySelectedDate = dateStr;
+  const picker = document.getElementById('historyDatePicker');
+  if (picker) picker.value = dateStr;
+  document.querySelectorAll('#daySelector .day-pill').forEach(p => {
+    p.classList.toggle('selected', p.dataset.date === dateStr);
+  });
+
+  const wd = ['日','一','二','三','四','五','六'][parseDate(dateStr).getDay()];
+  const label = dateStr === today() ? '今天' : isYesterday(dateStr) ? '昨天' : `${dateStr.slice(5).replace('-','月')}日 周${wd}`;
+
+  const actions = `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+      <button class="btn btn-primary btn-sm" onclick="showMorningCheckin('${dateStr}')">🌅 目标</button>
+      <button class="btn btn-success btn-sm" onclick="showEveningReview('${dateStr}')">🌙 总结</button>
+      <button class="btn btn-outline btn-sm" onclick="showQuickAdd('${dateStr}')">➕ 记一件事</button>
+    </div>
+  `;
+
+  const log = getLog(dateStr);
+  if (!log) {
+    container.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <span style="font-weight:600;">${label}</span>
+        <span class="text-sm text-gray">无记录</span>
+      </div>
+      ${actions}
+      <div class="history-empty" style="padding:24px 10px;">
+        <div class="icon">📅</div>
+        <p>这一天还没有记录，可以补记</p>
+      </div>`;
+    return;
+  }
+
+  let sections = '';
+
+  // Morning
+  if (log.morning?.tasks?.length) {
+    sections += `
+      <div class="input-group">
+        <label>🌅 目标</label>
+        ${log.morning.tasks.map((t, i) => {
+          const done = (log.doneList || []).includes(t.text);
+          return `<div class="todo-item">
+            <div class="todo-check ${done ? 'done' : ''}" onclick="toggleDoneOn('${dateStr}', ${i})"></div>
+            <div class="todo-text ${done ? 'done' : ''}">${escHtml(t.text)}</div>
+            <span class="todo-priority ${t.prio}">${t.prio.toUpperCase()}</span>
+          </div>`;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  // Quick notes
+  if (log.quickNotes?.length) {
+    sections += `
+      <div class="input-group">
+        <label>📝 随手记</label>
+        <div class="timeline">
+          ${log.quickNotes.map(n => `
+            <div class="timeline-item">
+              ${n.time ? `<div class="time">${n.time}</div>` : ''}
+              <div class="content">${escHtml(n.text)}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  // Evening
+  if (log.evening?.done) {
+    const e = log.evening;
+    sections += `
+      <div class="input-group">
+        <label>🌙 晚间总结</label>
+        <div style="display:flex;gap:12px;margin:8px 0;">
+          <span class="chip chip-done">效率 ${'⭐'.repeat(e.efficiency)}</span>
+          <span class="chip chip-done">心情 ${'⭐'.repeat(e.mood)}</span>
+          <span class="chip chip-done">健康 ${'⭐'.repeat(e.health)}</span>
+        </div>
+        ${e.extra ? `<div class="text-sm" style="margin-top:6px;"><strong>✅ 额外：</strong>${escHtml(e.extra)}</div>` : ''}
+        ${e.learn ? `<div class="text-sm" style="margin-top:6px;"><strong>📚 学习：</strong>${escHtml(e.learn)}</div>` : ''}
+        ${e.tomorrow ? `<div class="text-sm" style="margin-top:4px;"><strong>🔭 明日：</strong>${escHtml(e.tomorrow)}</div>` : ''}
+        ${e.note ? `<div class="text-sm text-gray" style="margin-top:4px;">💬 ${escHtml(e.note)}</div>` : ''}
+      </div>
+    `;
+  }
+
+  container.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+      <span style="font-weight:600;">${label}</span>
+    </div>
+    ${actions}
+    ${sections || '<div class="text-sm text-gray">这一天没有详细记录</div>'}
+  `;
+}
+
+// ══════════════════════════════════════════
+// Weekly Summary Page
+// ══════════════════════════════════════════
+
+function renderWeekly() {
+  const data = getWeeklyData();
+  const selector = document.getElementById('weekSelector');
+  const jump = document.getElementById('weekJump');
+  if (!selector || !jump) return;
+
+  // 最近 12 周 + 所有已记录的周
+  const thisWeekStart = getWeekStart(today());
+  const weeks = [];
+  for (let i = 0; i < 12; i++) weeks.push(addDays(thisWeekStart, -7 * i));
+  Object.keys(data).forEach(k => { if (!weeks.includes(k)) weeks.push(k); });
+  weeks.sort().reverse();
+
+  if (!selectedWeek || !weeks.includes(selectedWeek)) {
+    selectedWeek = Object.keys(data).sort().reverse()[0] || thisWeekStart;
+  }
+
+  selector.innerHTML = weeks.map(w => `
+    <div class="day-pill ${data[w] ? 'has-log' : ''}" data-week="${w}"
+         onclick="showWeekDetail('${w}')">
+      W${isoWeekNo(w)}${data[w] ? ' ✓' : ''}
+    </div>
+  `).join('');
+
+  jump.innerHTML = `
+    <div class="day-jump">
+      <input type="date" id="weekDatePicker" value="${selectedWeek}" max="${today()}"
+             onchange="showWeekDetail(getWeekStart(this.value))">
+      <button class="btn btn-primary btn-sm" onclick="showWeeklyEditor()">✏️ 编辑 / 补录</button>
+    </div>
+  `;
+
+  showWeekDetail(selectedWeek);
+}
+
+function showWeekDetail(weekStart) {
+  const container = document.getElementById('weekDetail');
+  if (!weekStart || !container) return;
+
+  if (weekStart > getWeekStart(today())) {
+    showToast('不能查看未来的周');
+    return;
+  }
+
+  selectedWeek = weekStart;
+  document.querySelectorAll('#weekSelector .day-pill').forEach(p => {
+    p.classList.toggle('selected', p.dataset.week === weekStart);
+  });
+  const picker = document.getElementById('weekDatePicker');
+  if (picker) picker.value = weekStart;
+
+  const data = getWeeklyData();
+  const w = data[weekStart];
+  const label = `${weekLabel(weekStart)} · ${weekRangeText(weekStart)}`;
+
+  const actions = `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+      <button class="btn btn-primary btn-sm" onclick="showWeeklyEditor('${weekStart}')">${w ? '✏️ 编辑' : '➕ 补录'}</button>
+      ${w ? `<button class="btn btn-outline btn-sm" onclick="exportWeek('${weekStart}')">⬇️ 导出本周</button>` : ''}
+    </div>
+  `;
+
+  if (!w) {
+    container.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span style="font-weight:600;">${label}</span>
+        <span class="text-sm text-gray">未记录</span>
+      </div>
+      ${actions}
+      <div class="history-empty" style="padding:24px 10px;">
+        <div class="icon">🗓️</div>
+        <p>这一周还没有记录，可以补录</p>
+      </div>`;
+    return;
+  }
+
+  const block = (title, text) => text ? `
+    <div class="input-group">
+      <label>${title}</label>
+      <div class="week-text">${escHtml(text)}</div>
+    </div>` : '';
+
+  container.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+      <span style="font-weight:600;">${label}</span>
+    </div>
+    ${actions}
+    ${block('🚀 本周推进', w.progress)}
+    ${block('💡 思考与洞察', w.thinking)}
+    ${block('⚠️ 问题与卡点', w.problems)}
+    ${block('🎯 下一步计划', w.nextSteps)}
+    ${block('🏷️ 关键词', w.keywords)}
+    ${block('📝 备注', w.note)}
+    <div class="text-sm text-gray" style="margin-top:8px;">最后更新：${w.updatedAt || '—'}</div>
+  `;
+}
+
+function showWeeklyEditor(weekStart) {
+  const ws = weekStart || selectedWeek || getWeekStart(today());
+  const data = getWeeklyData();
+  const w = data[ws] || {};
+  const content = document.getElementById('modalContent');
+
+  content.innerHTML = `
+    <h2>🌱 康养门店创业 · 周总结</h2>
+    <div class="input-group">
+      <label>所在周（任选一天即可）</label>
+      <input type="date" id="weekEditDate" value="${ws}" max="${today()}"
+             onchange="updateWeekEditLabel()">
+      <div class="text-sm text-gray" id="weekEditLabel" style="margin-top:6px;">
+        ${weekLabel(ws)} · ${weekRangeText(ws)}
+      </div>
+    </div>
+    <div class="input-group">
+      <label>🚀 本周推进</label>
+      <textarea id="weekProgress" style="min-height:80px;" placeholder="本周做了哪些探索、推进到哪一步...">${escHtml(w.progress || '')}</textarea>
+    </div>
+    <div class="input-group">
+      <label>💡 思考与洞察</label>
+      <textarea id="weekThinking" style="min-height:80px;" placeholder="有什么新的判断、假设、灵感...">${escHtml(w.thinking || '')}</textarea>
+    </div>
+    <div class="input-group">
+      <label>⚠️ 问题与卡点</label>
+      <textarea id="weekProblems" style="min-height:60px;" placeholder="遇到的困难、待验证的问题...">${escHtml(w.problems || '')}</textarea>
+    </div>
+    <div class="input-group">
+      <label>🎯 下一步计划</label>
+      <textarea id="weekNextSteps" style="min-height:60px;" placeholder="下周最重要的 1-3 件事...">${escHtml(w.nextSteps || '')}</textarea>
+    </div>
+    <div class="input-group">
+      <label>🏷️ 关键词（选填，用逗号分隔）</label>
+      <input type="text" id="weekKeywords" value="${escAttr(w.keywords || '')}" placeholder="如：选址, 客群, 供应链">
+    </div>
+    <div class="input-group">
+      <label>📝 备注（选填）</label>
+      <textarea id="weekNote" style="min-height:50px;" placeholder="其他想记的内容...">${escHtml(w.note || '')}</textarea>
+    </div>
+    <button class="btn btn-primary mt-8" onclick="saveWeekly()">✅ 保存周总结</button>
+    <button class="btn btn-ghost mt-8" onclick="closeModal()">取消</button>
+  `;
+
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function updateWeekEditLabel() {
+  const v = document.getElementById('weekEditDate')?.value;
+  const el = document.getElementById('weekEditLabel');
+  if (!v || !el) return;
+  const ws = getWeekStart(v);
+  el.textContent = `${weekLabel(ws)} · ${weekRangeText(ws)}`;
+}
+
+function saveWeekly() {
+  const dateVal = document.getElementById('weekEditDate')?.value;
+  if (!dateVal) { showToast('请选择所在周'); return; }
+  const ws = getWeekStart(dateVal);
+  if (ws > getWeekStart(today())) { showToast('不能填写未来的周'); return; }
+
+  const val = id => (document.getElementById(id)?.value || '').trim();
+  const payload = {
+    weekStart: ws,
+    progress: val('weekProgress'),
+    thinking: val('weekThinking'),
+    problems: val('weekProblems'),
+    nextSteps: val('weekNextSteps'),
+    keywords: val('weekKeywords'),
+    note: val('weekNote'),
+  };
+
+  if (!payload.progress && !payload.thinking && !payload.problems && !payload.nextSteps && !payload.note) {
+    showToast('至少填写一项内容再保存');
+    return;
+  }
+
+  const data = getWeeklyData();
+  const prev = data[ws] || {};
+  payload.createdAt = prev.createdAt || new Date().toISOString();
+  payload.updatedAt = new Date().toLocaleString('zh-CN', {
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit'
+  });
+  payload._updatedAt = Date.now();
+  data[ws] = payload;
+  saveWeeklyData(data);
+
+  selectedWeek = ws;
+  closeModal();
+  renderWeekly();
+  showToast(`🌱 ${weekLabel(ws)}总结已保存`);
+}
+
+function exportWeek(weekStart) {
+  const ws = weekStart || selectedWeek;
+  const data = getWeeklyData();
+  const w = data[ws];
+  if (!w) { showToast('这一周还没有记录'); return; }
+  const name = `周总结_${ws}_W${isoWeekNo(ws)}.json`;
+  downloadBlob(JSON.stringify({ [ws]: w }, null, 2), name, 'application/json');
+  showToast('本周总结已导出 ✅');
+}
+
+function weeksToMarkdown(data) {
+  const keys = Object.keys(data).sort();
+  let md = '# 康养门店创业 · 周总结\n\n';
+  md += `导出时间：${new Date().toLocaleString('zh-CN')}\n\n`;
+  keys.forEach(k => {
+    const w = data[k];
+    md += `## ${weekLabel(k)}（${weekRangeText(k)}）\n\n`;
+    if (w.progress) md += `### 本周推进\n\n${w.progress}\n\n`;
+    if (w.thinking) md += `### 思考与洞察\n\n${w.thinking}\n\n`;
+    if (w.problems) md += `### 问题与卡点\n\n${w.problems}\n\n`;
+    if (w.nextSteps) md += `### 下一步计划\n\n${w.nextSteps}\n\n`;
+    if (w.keywords) md += `**关键词**：${w.keywords}\n\n`;
+    if (w.note) md += `### 备注\n\n${w.note}\n\n`;
+    md += `---\n\n`;
+  });
+  return md;
+}
+
+function exportAllWeeks(format) {
+  const data = getWeeklyData();
+  const keys = Object.keys(data);
+  if (!keys.length) { showToast('还没有周总结记录'); return; }
+
+  if (format === 'md') {
+    downloadBlob(weeksToMarkdown(data), `周总结_全部_${today()}.md`, 'text/markdown');
+  } else {
+    downloadBlob(JSON.stringify(data, null, 2), `周总结_全部_${today()}.json`, 'application/json');
+  }
+  showToast(`已导出 ${keys.length} 周总结 ✅`);
+}
+
+// ══════════════════════════════════════════
+// Stats Page
+// ══════════════════════════════════════════
+
+function renderStats() {
+  const data = getData();
+  const dates = Object.keys(data).sort();
+
+  // Month stats
+  const monthKey = today().slice(0,7);
+  const monthDays = dates.filter(d => d.startsWith(monthKey));
+
+  if (monthDays.length === 0) {
+    document.getElementById('monthStats').innerHTML = '<div class="empty-state"><div class="emoji">📈</div><p>数据不足，多记录几天看看吧</p></div>';
+  } else {
+    let totalEff = 0, totalMood = 0, totalHealth = 0, count = 0;
+    let doneCount = 0, totalTasks = 0;
+    monthDays.forEach(d => {
+      const log = data[d];
+      if (log.evening?.done) {
+        totalEff += log.evening.efficiency;
+        totalMood += log.evening.mood;
+        totalHealth += log.evening.health;
+        count++;
+      }
+      if (log.morning?.tasks) {
+        totalTasks += log.morning.tasks.length;
+        doneCount += (log.doneList || []).filter(t => log.morning.tasks.some(mt => mt.text === t)).length;
+      }
+    });
+
+    const avgEff = count ? (totalEff/count).toFixed(1) : '-';
+    const avgMood = count ? (totalMood/count).toFixed(1) : '-';
+    const avgHealth = count ? (totalHealth/count).toFixed(1) : '-';
+
+    document.getElementById('monthStats').innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="stat-card"><div class="num">${monthDays.length}</div><div class="label">已记录天数</div></div>
+        <div class="stat-card"><div class="num">${count || 0}</div><div class="label">晚间总结</div></div>
+        <div class="stat-card"><div class="num">${avgEff}</div><div class="label">平均效率</div></div>
+        <div class="stat-card"><div class="num">${avgMood}</div><div class="label">平均心情</div></div>
+      </div>
+      <div class="text-sm text-gray" style="margin-top:12px;">
+        📊 目标完成率：${totalTasks ? Math.round(doneCount/totalTasks*100) : 0}%（${doneCount}/${totalTasks}）
+      </div>
+    `;
+  }
+
+  // Week review
+  const weekDays = dates.filter(d => isThisWeek(d));
+  if (weekDays.length === 0) {
+    document.getElementById('weekReview').innerHTML = '<div class="empty-state"><div class="emoji">📅</div><p>这周还没什么数据</p></div>';
+  } else {
+    const weekMoods = weekDays.map(d => data[d]?.evening?.mood || 0).filter(m => m > 0);
+    const avgW = weekMoods.length ? (weekMoods.reduce((a,b) => a+b, 0) / weekMoods.length).toFixed(1) : '-';
+    const wins = weekDays.map(d => {
+      const log = data[d];
+      if (!log?.evening?.learn) return null;
+      return { date: d, learn: log.evening.learn };
+    }).filter(Boolean).slice(0, 3);
+
+    document.getElementById('weekReview').innerHTML = `
+      <div class="text-sm">本周已记录 ${weekDays.length} 天｜平均心情 ${avgW}</div>
+      ${wins.length ? `
+        <div class="text-sm" style="margin-top:8px;font-weight:600;">📚 本周收获</div>
+        ${wins.map(w => `<div class="text-sm text-gray" style="margin-top:4px;">· ${today().slice(0,7)===w.date.slice(0,7)?'':'['+w.date.slice(5)+'] '}${escHtml(w.learn)}</div>`).join('')}
+      ` : ''}
+    `;
+  }
+}
+
+// ══════════════════════════════════════════
+// Modal helpers
+// ══════════════════════════════════════════
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// ══════════════════════════════════════════
+// Auto-save toggle for done items in review
+// ══════════════════════════════════════════
+
+// (handled inline in toggleDoneFromReview)
+
+// ══════════════════════════════════════════
+// 双端手动同步
+// ══════════════════════════════════════════
+
+const SYNC_API = (location.protocol === 'http:' || location.protocol === 'https:')
+  ? '/api/data'
+  : 'http://127.0.0.1:8137/api/data';
+const SYNC_LAST_KEY = 'summary_sync_last';
+const SYNC_KEY_STORAGE = 'summary_sync_key';
+
+async function syncRequest(url, options) {
+  const key = localStorage.getItem(SYNC_KEY_STORAGE) || '';
+  const headers = Object.assign({}, (options && options.headers) || {},
+    key ? { 'X-Sync-Key': key } : {});
+  return fetch(url, Object.assign({}, options || {}, { headers }));
+}
+
+async function syncRequestWithKey(url, options) {
+  let res = await syncRequest(url, options);
+  if (res.status === 401) {
+    const input = prompt('该同步服务需要密钥，请输入同步密钥：');
+    if (input && input.trim()) {
+      localStorage.setItem(SYNC_KEY_STORAGE, input.trim());
+      res = await syncRequest(url, options);
+    }
+  }
+  return res;
+}
+
+// ── GitHub 云端同步（GitHub Pages 部署时使用）──
+const GH_OWNER = 'mdnf9tgy72-cmd';
+const GH_DATA_REPO = 'daily-summary-data';
+const GH_DATA_PATH = 'store.json';
+const GH_BRANCH = 'main';
+const GH_TOKEN_STORAGE = 'summary_github_token';
+
+function b64EncodeUnicode(str) {
+  return btoa(unescape(encodeURIComponent(str)));
+}
+
+function b64DecodeUnicode(b64) {
+  return decodeURIComponent(escape(atob((b64 || '').replace(/\s/g, ''))));
+}
+
+function githubRequest(path, options) {
+  const token = localStorage.getItem(GH_TOKEN_STORAGE) || '';
+  const headers = Object.assign({
+    'Accept': 'application/vnd.github+json',
+    'Authorization': 'Bearer ' + token
+  }, (options && options.headers) || {});
+  return fetch('https://api.github.com' + path, Object.assign({}, options || {}, { headers }));
+}
+
+async function githubRequestWithToken(path, options) {
+  let res = await githubRequest(path, options);
+  if (res.status === 401) {
+    const input = prompt('请输入 GitHub 令牌（需对 daily-summary-data 仓库有读写权限）：');
+    if (input && input.trim()) {
+      localStorage.setItem(GH_TOKEN_STORAGE, input.trim());
+      res = await githubRequest(path, options);
+    }
+  }
+  return res;
+}
+
+async function githubSync() {
+  const base = '/repos/' + GH_OWNER + '/' + GH_DATA_REPO + '/contents/' + GH_DATA_PATH;
+  const res = await githubRequestWithToken(
+    base + '?ref=' + GH_BRANCH + '&t=' + Date.now(),
+    { cache: 'no-store' }
+  );
+  if (!res.ok && res.status !== 404) {
+    throw new Error(res.status === 401 ? 'GitHub 令牌无效' : '读取失败 ' + res.status);
+  }
+
+  let sha = null;
+  let remote = { daily: {}, weekly: {} };
+  if (res.ok) {
+    const file = await res.json();
+    sha = file.sha;
+    try { remote = JSON.parse(b64DecodeUnicode(file.content)); } catch (e) {}
+  }
+
+  const mergedDaily = mergeRecordMap(getData(), remote.daily || {});
+  const mergedWeekly = mergeRecordMap(getWeeklyData(), remote.weekly || {});
+  saveData(mergedDaily);
+  saveWeeklyData(mergedWeekly);
+
+  const payload = {
+    daily: mergedDaily,
+    weekly: mergedWeekly,
+    updatedAt: new Date().toISOString()
+  };
+  const body = {
+    message: 'sync: ' + new Date().toISOString(),
+    content: b64EncodeUnicode(JSON.stringify(payload)),
+    branch: GH_BRANCH
+  };
+  if (sha) body.sha = sha;
+
+  const put = await githubRequestWithToken(base, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (!put.ok) {
+    throw new Error(put.status === 401 ? 'GitHub 令牌无效' : '写入失败 ' + put.status);
+  }
+
+  return { daily: mergedDaily, weekly: mergedWeekly };
+}
+
+function _score(rec) {
+  try { return JSON.stringify(rec).length; } catch (e) { return 0; }
+}
+
+function pickNewer(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  const ta = Number(a._updatedAt || 0);
+  const tb = Number(b._updatedAt || 0);
+  if (ta || tb) return ta >= tb ? a : b;
+  return _score(a) >= _score(b) ? a : b;
+}
+
+function mergeRecordMap(localMap, remoteMap) {
+  const out = {};
+  const keys = new Set([...Object.keys(localMap || {}), ...Object.keys(remoteMap || {})]);
+  keys.forEach(k => { out[k] = pickNewer(localMap?.[k], remoteMap?.[k]); });
+  return out;
+}
+
+async function syncNow() {
+  const btn = document.getElementById('syncBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '☁️ 同步中...'; }
+  try {
+    let finalDaily;
+    let finalWeekly;
+
+    if (location.hostname.endsWith('github.io')) {
+      const merged = await githubSync();
+      finalDaily = merged.daily;
+      finalWeekly = merged.weekly;
+    } else {
+      const res = await syncRequestWithKey(SYNC_API, { cache: 'no-store' });
+      if (!res.ok) {
+        throw new Error(res.status === 401 ? '同步密钥不正确' : '服务返回 ' + res.status);
+      }
+      const remote = await res.json();
+
+      const mergedDaily = mergeRecordMap(getData(), remote.daily || {});
+      const mergedWeekly = mergeRecordMap(getWeeklyData(), remote.weekly || {});
+
+      saveData(mergedDaily);
+      saveWeeklyData(mergedWeekly);
+
+      const push = await syncRequestWithKey(SYNC_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ daily: mergedDaily, weekly: mergedWeekly })
+      });
+      if (!push.ok) {
+        throw new Error(push.status === 401 ? '同步密钥不正确' : '上传失败 ' + push.status);
+      }
+      const result = await push.json();
+
+      finalDaily = result.daily || mergedDaily;
+      finalWeekly = result.weekly || mergedWeekly;
+      saveData(finalDaily);
+      saveWeeklyData(finalWeekly);
+    }
+
+    localStorage.setItem(SYNC_LAST_KEY, new Date().toLocaleString('zh-CN'));
+
+    renderHome();
+    if (isActivePage('pageHistory')) renderHistory();
+    if (isActivePage('pageStats')) renderStats();
+    if (isActivePage('pageWeekly')) renderWeekly();
+    renderSyncStatus();
+    showToast(`同步完成：日报 ${Object.keys(finalDaily).length} 天 · 周总结 ${Object.keys(finalWeekly).length} 条 ✅`);
+  } catch (e) {
+    console.error('同步失败', e);
+    showToast('同步失败：' + e.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '☁️ 手动同步'; }
+  }
+}
+
+function renderSyncStatus() {
+  const el = document.getElementById('syncStatus');
+  if (!el) return;
+  const last = localStorage.getItem(SYNC_LAST_KEY);
+  const viaServer = location.protocol === 'http:' || location.protocol === 'https:';
+  if (!viaServer) {
+    el.textContent = '当前为本地文件打开，同步需连接 127.0.0.1:8137';
+  } else {
+    el.textContent = last ? `上次同步：${last}` : '尚未同步';
+  }
+}
+
+// ══════════════════════════════════════════
+// Init
+// ══════════════════════════════════════════
+
+renderHome();
+renderSyncStatus();
+
+// 云端 / HTTPS 环境下启用离线缓存
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+// Auto-show morning check-in if nothing recorded today
+document.addEventListener('DOMContentLoaded', function() {
+  // Small delay to let initial render finish
+  setTimeout(() => {
+    if (!getTodayLog()) {
+      // Don't force it, just a subtle suggestion via the home page is enough
+    }
+  }, 500);
+});
+</script>
+
+</body>
+</html>
